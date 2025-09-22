@@ -1161,10 +1161,13 @@ static int __init usb_init(void)
 		pr_info("%s: USB support disabled\n", usbcore_name);
 		return 0;
 	}
+	/* 初始化内存池？ */
 	usb_init_pool_max();
 
+	/* 创建usb的debugfs目录 */
 	usb_debugfs_init();
 
+	/* 高级配置与电源接口 */
 	usb_acpi_register();
 	retval = bus_register(&usb_bus_type);
 	if (retval)
